@@ -1,0 +1,46 @@
+{
+    "manifest_version": 3,
+    "name": "B站播放量/投币比 可视化",
+    "version": "1.0.1",
+    "description": "调用 Bilibili Web API 获取视频后台数据，实现 播放量/投币比 可视化角标，在视频封面实时显示视频互动质量\n\n通过 DOM 动态监听 支持页面滚动加载的视频自动识别",
+    "default_locale": "zh_CN",
+    "action": {
+        "default_popup": "./options/popup.html"
+    },
+    "permissions": [
+        "storage"
+    ],
+    "icons": {
+        "128": "img/logo.png"
+    },
+    "content_scripts": [
+        {
+            "js": [
+                "scripts/content.js",
+                "scripts/bilibiliAPI.js",
+                "scripts/md5.js",
+                "scripts/constants.js",
+                "scripts/ui.js",
+                "scripts/uiForShare.js"
+            ],
+            "css": [
+                "css/BVCard.css",
+                "css/BiliSimpleShare.css"
+            ],
+            "matches": [
+                "https://*.bilibili.com/*"
+            ],
+            "run_at": "document_start"
+        }
+    ],
+    "web_accessible_resources": [
+        {
+            "resources": [
+                "scripts/markScript.js"
+            ],
+            "matches": [
+                "https://*.bilibili.com/*"
+            ]
+        }
+    ]
+}
